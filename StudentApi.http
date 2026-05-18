@@ -1,0 +1,6 @@
+@StudentApi_HostAddress = http://localhost:5108
+
+GET {{StudentApi_HostAddress}}/api/students
+Accept: application/json
+
+###
