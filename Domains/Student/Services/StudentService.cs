@@ -7,13 +7,20 @@ using StudentApi.Exceptions;
 public class StudentService: IStudentService
 {
     private readonly AppDbContext _db;
+    private readonly ILogger<StudentService> _logger;
 
-    public StudentService(AppDbContext appDb)
+    public StudentService(AppDbContext appDb, ILogger<StudentService> logger)
     {
         _db = appDb;
+        _logger = logger;
     }
 
-    public async Task<List<Student>> GetAll() => await _db.Students.ToListAsync();
+    public async Task<List<Student>> GetAll()  
+    {
+        var students = await _db.Students.ToListAsync();
+        _logger.LogInformation("Retrieved {Count} students from the database.", students.Count);
+        return students;
+    }
 
     public async Task<Student?> GetById(int id)
     {
@@ -24,6 +31,8 @@ public class StudentService: IStudentService
 
     public async Task<Student> Create(CreateStudentDto dto)
     {
+        _logger.LogInformation("Creating new student with name: {Name}", dto.Name);
+
         var student = new Student
         {
             Name = dto.Name,
@@ -32,6 +41,8 @@ public class StudentService: IStudentService
         };
         _db.Students.Add(student);
         await _db.SaveChangesAsync();
+
+        _logger.LogInformation("Student created successfully with ID: {Id}", student.Id);
 
         return student;
     }
@@ -47,16 +58,20 @@ public class StudentService: IStudentService
 
         await _db.SaveChangesAsync();
 
+        _logger.LogInformation("Student updated successfully with ID: {Id}", id);
         return true;
     }
 
     public async Task<bool> Delete(int id)
     {
+
         var student = await _db.Students.FindAsync(id);
         if (student is null) throw new NotFoundException($"Student with ID {id} not found.");
 
         _db.Students.Remove(student);
         await _db.SaveChangesAsync();
+
+        _logger.LogInformation("Student deleted successfully with ID: {Id}", id);
 
         return true;
     }

@@ -20,7 +20,8 @@ builder.Services.AddRouting(options => options.LowercaseUrls = true);
 builder.Services.AddScoped<IStudentService, StudentService>();
 
 builder.Services.AddFluentValidationAutoValidation();
-builder.Services.AddValidatorsFromAssemblyContaining<CreateStudentValidator>();  
+builder.Services.AddValidatorsFromAssemblyContaining<CreateStudentValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<UpdateStudentValidator>();
 
 var app = builder.Build();
 
