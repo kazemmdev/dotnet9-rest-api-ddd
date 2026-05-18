@@ -25,7 +25,7 @@ public class StudentsController : ControllerBase
     public async Task<ActionResult<Student>> GetById(int id)
     {
         var student = await _service.GetById(id);
-        return student is null ? NotFound() : Ok(student);
+        return Ok(student);
     }
 
     [HttpPost]
@@ -44,13 +44,14 @@ public class StudentsController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {
-        return await _service.Delete(id) ?  NoContent() :  NotFound();
+        await _service.Delete(id);
+        return NoContent() ;
     }
 
     [HttpGet("top")]
     public async Task<ActionResult<Student>> GetTopStudent()
     {
         var student = await _service.GetTopStudent();
-        return student is null ? NotFound() : Ok(student);
+        return Ok(student);
     }
 }

@@ -2,6 +2,7 @@ namespace StudentApi.Domains.Student.Services;
 
 using Microsoft.EntityFrameworkCore;
 using StudentApi.Domains.Student.Models;
+using StudentApi.Exceptions;
 
 public class StudentService: IStudentService
 {
@@ -14,7 +15,12 @@ public class StudentService: IStudentService
 
     public async Task<List<Student>> GetAll() => await _db.Students.ToListAsync();
 
-    public async Task<Student?> GetById(int id) => await _db.Students.FindAsync(id);
+    public async Task<Student?> GetById(int id)
+    {
+        var student = await _db.Students.FindAsync(id);
+        if (student is null) throw new NotFoundException($"Student with ID {id} not found.");
+        return student;
+    }
 
     public async Task<Student> Create(CreateStudentDto dto)
     {
@@ -33,7 +39,7 @@ public class StudentService: IStudentService
     public async Task<bool> Update(int id, UpdateStudentDto dto)
     {
         var student = await _db.Students.FindAsync(id);
-        if (student is null) return false;
+        if (student is null) throw new NotFoundException($"Student with ID {id} not found.");
 
         student.Name = dto.Name;
         student.Age = dto.Age;
@@ -47,7 +53,7 @@ public class StudentService: IStudentService
     public async Task<bool> Delete(int id)
     {
         var student = await _db.Students.FindAsync(id);
-        if (student is null) return false;
+        if (student is null) throw new NotFoundException($"Student with ID {id} not found.");
 
         _db.Students.Remove(student);
         await _db.SaveChangesAsync();
