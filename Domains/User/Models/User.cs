@@ -14,4 +14,4 @@ public record LoginDto(string Username, string Password);
 
 public record AuthResponseDto(string Token, string Username, string Role);
 
-public record AuthProfileDto(int UserId, string Username, string Role);
+public record AuthProfileDto(string UserId, string Username, string Role);

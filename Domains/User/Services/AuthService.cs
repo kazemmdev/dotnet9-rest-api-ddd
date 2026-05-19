@@ -5,10 +5,11 @@ using Microsoft.EntityFrameworkCore;
 using StudentApi.Domains.User.Models;
 using StudentApi.Exceptions;
 
-public class AuthService(AppDbContext db, IJwtService jwt, ILogger<IAuthService> logger) : IAuthService
+public class AuthService(AppDbContext db, IHttpContextAccessor context, IJwtService jwt, ILogger<IAuthService> logger) : IAuthService
 {
     private readonly AppDbContext _db = db;
     private readonly IJwtService _jwt = jwt;
+    private readonly IHttpContextAccessor _context = context;
     private readonly ILogger<IAuthService> _logger = logger;
 
 
@@ -49,7 +50,10 @@ public class AuthService(AppDbContext db, IJwtService jwt, ILogger<IAuthService>
 
     public async Task<AuthProfileDto> GetMe()
     {
-        var profile = await _db.Users.FindAsync(ClaimTypes.NameIdentifier);
-        return new AuthProfileDto(profile!.Id, profile.Username, profile.Role );
+        return new AuthProfileDto(
+            UserId: _context.HttpContext!.User.FindFirst(ClaimTypes.NameIdentifier)?.Value!,
+            Username: _context.HttpContext!.User.FindFirst(ClaimTypes.Name)?.Value!,
+            Role: _context.HttpContext!.User.FindFirst(ClaimTypes.Role)?.Value!
+        );
     }
 }
