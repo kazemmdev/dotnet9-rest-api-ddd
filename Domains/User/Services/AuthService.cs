@@ -1,5 +1,6 @@
 namespace StudentApi.Domains.User.Services;
 
+using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
 using StudentApi.Domains.User.Models;
 using StudentApi.Exceptions;
@@ -46,4 +47,9 @@ public class AuthService(AppDbContext db, IJwtService jwt, ILogger<IAuthService>
         return new AuthResponseDto(_jwt.GenerateToken(user), user.Username, user.Role);
     }
 
+    public async Task<AuthProfileDto> GetMe()
+    {
+        var profile = await _db.Users.FindAsync(ClaimTypes.NameIdentifier);
+        return new AuthProfileDto(profile!.Id, profile.Username, profile.Role );
+    }
 }

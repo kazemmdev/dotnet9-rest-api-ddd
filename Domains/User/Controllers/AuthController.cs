@@ -1,5 +1,6 @@
 namespace StudentApi.Domains.User.Controller;
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StudentApi.Domains.User.Models;
 using StudentApi.Domains.User.Services;
@@ -16,4 +17,8 @@ public class AuthController(IAuthService auth): ControllerBase
 
     [HttpPost("login")]
     public async Task<ActionResult<AuthResponseDto>> Login(LoginDto dto) => Ok(await _auth.Login(dto));
+
+    [Authorize]
+    [HttpGet("me")]
+    public async Task<ActionResult<AuthProfileDto>> Me() => Ok(await _auth.GetMe());
 }
