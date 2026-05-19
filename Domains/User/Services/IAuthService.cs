@@ -1,0 +1,9 @@
+namespace StudentApi.Domains.User.Services;
+
+using StudentApi.Domains.User.Models;
+
+public interface IAuthService
+{
+    Task<AuthResponseDto> Register(RegisterDto dto);
+    Task<AuthResponseDto> Login(LoginDto dto);
+}
