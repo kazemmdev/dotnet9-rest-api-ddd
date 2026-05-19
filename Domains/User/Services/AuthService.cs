@@ -37,14 +37,11 @@ public class AuthService(AppDbContext db, IJwtService jwt, ILogger<IAuthService>
           Password = BCrypt.Net.BCrypt.HashPassword(dto.Password)   
         };
 
-        _logger.LogDebug("User: {user}", user);
-
-
         _db.Users.Add(user);
 
         await _db.SaveChangesAsync();
 
-        _logger.LogDebug("After Db async change, User: {user}", user);
+        _logger.LogInformation("An user with Id: {Id} created successfully!", user.Id);
 
         return new AuthResponseDto(_jwt.GenerateToken(user), user.Username, user.Role);
     }

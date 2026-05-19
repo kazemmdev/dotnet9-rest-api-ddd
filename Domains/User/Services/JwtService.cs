@@ -15,17 +15,13 @@ public class JwtService(IConfiguration config, ILogger<IJwtService> logger) : IJ
     {
         var setting = _config.GetSection("JwtSettings");
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(setting["SecretKey"]!));
-
-        _logger.LogDebug("Key: {key}", key);
-
+        
         var claims = new[]
         {
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new Claim(ClaimTypes.Name, user.Username),
             new Claim(ClaimTypes.Role, user.Role),
         };
-
-        _logger.LogDebug("Claims: {claims}", claims);
 
         var token = new JwtSecurityToken(
             issuer: setting["Issuer"],
@@ -36,9 +32,6 @@ public class JwtService(IConfiguration config, ILogger<IJwtService> logger) : IJ
                 key, SecurityAlgorithms.HmacSha256
             )
         );
-
-
-        _logger.LogDebug("Token: {token}", token);
 
         return new JwtSecurityTokenHandler().WriteToken(token);
     }

@@ -6,14 +6,9 @@ using StudentApi.Domains.Student.Services;
 
 [ApiController]
 [Route("api/[controller]")]
-public class StudentsController : ControllerBase
+public class StudentsController(IStudentService service) : ControllerBase
 {
-    private readonly IStudentService _service;
-
-    public StudentsController(IStudentService service)
-    {
-        _service = service;
-    }
+    private readonly IStudentService _service = service;
 
     [HttpGet]
     public async Task<ActionResult<List<Student>>> GetAll()

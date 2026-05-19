@@ -4,16 +4,10 @@ using Microsoft.EntityFrameworkCore;
 using StudentApi.Domains.Student.Models;
 using StudentApi.Exceptions;
 
-public class StudentService: IStudentService
+public class StudentService(AppDbContext appDb, ILogger<StudentService> logger): IStudentService
 {
-    private readonly AppDbContext _db;
-    private readonly ILogger<StudentService> _logger;
-
-    public StudentService(AppDbContext appDb, ILogger<StudentService> logger)
-    {
-        _db = appDb;
-        _logger = logger;
-    }
+    private readonly AppDbContext _db = appDb;
+    private readonly ILogger<StudentService> _logger = logger;
 
     public async Task<List<Student>> GetAll()  
     {
